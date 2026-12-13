@@ -1,73 +1,154 @@
-<p align="center">
-  <img src="assets/icon.png" alt="EyEIWisai Icon" width="220" />
-</p>
+@echo off
+chcp 65001 >nul
+title ISAIxOG4 - Wallpaper Manager
+mode con: cols=68 lines=26
 
-<h1 align="center">EyEIWisai</h1>
+:: Enable ANSI 24-bit TrueColor Gradient
+for /f %%a in ('echo prompt $E ^| cmd') do set "ESC=%%a"
+set "R1=%ESC%[38;2;255;18;31m"
+set "R2=%ESC%[38;2;255;65;75m"
+set "R3=%ESC%[38;2;255;115;125m"
+set "R4=%ESC%[38;2;255;165;170m"
+set "R5=%ESC%[38;2;255;210;215m"
+set "WHT=%ESC%[38;2;245;245;250m"
+set "GRY=%ESC%[38;2;140;140;155m"
+set "GRN=%ESC%[38;2;80;250;123m"
+set "YLW=%ESC%[38;2;255;215;100m"
+set "RST=%ESC%[0m"
 
-<p align="center">
-  A lightweight, interactive ASCII Crimson Eye live desktop wallpaper for Windows.<br/>
-  Follows your mouse cursor in real time, blinks every 5 seconds, and twinkles with stars inside the pupil.
-</p>
+set "STARTUP_DIR=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"
+set "BASE_URL=https://github.com/isaiFGHJNBVF/ISAIxOG4_IW/raw/main/exe"
 
-<p align="center">
-  <a href="https://github.com/isaiFGHJNBVF/EyEIWisai/raw/main/EyEIWisai%20Manager.bat">
-    <strong>⬇️ Download EyEIWisai Manager.bat (All-in-One Installer & Manager)</strong>
-  </a>
-  <br/>
-  <sub>If it opens as text in your browser, press <b>Ctrl + S</b> (or right-click → <b>Save link as...</b>) to save it.</sub>
-</p>
+:menu
+cls
+echo.
+echo %R1%  ╔══════════════════════════════════════════════════════════════╗%RST%
+echo %R2%  ║             ISAIxOG4  -  LIVE WALLPAPER MANAGER              ║%RST%
+echo %R3%  ║          Interactive ASCII Eye Desktop Experience            ║%RST%
+echo %R4%  ╚══════════════════════════════════════════════════════════════╝%RST%
+echo.
+echo %R2%    [1]%WHT% Install ^& Setup %GRY%(Choose Crimson_Eye or Sharingan_Eye)%RST%
+echo %R3%    [2]%WHT% Uninstall       %GRY%(Stop ^& Remove from shell:startup)%RST%
+echo %R4%    [3]%WHT% End Task        %GRY%(Stop running wallpaper)%RST%
+echo %R5%    [4]%WHT% Start Now       %GRY%(Launch without restarting PC)%RST%
+echo %GRY%    [5] Exit%RST%
+echo.
+echo %R1%  ──────────────────────────────────────────────────────────────%RST%
+set "choice="
+set /p choice="%R3%  Select an option (1-5): %WHT%"
 
----
+if "%choice%"=="1" goto install_menu
+if "%choice%"=="2" goto uninstall
+if "%choice%"=="3" goto endtask
+if "%choice%"=="4" goto startnow
+if "%choice%"=="5" exit /b 0
+goto menu
 
-## 🎥 Preview
+:install_menu
+cls
+echo.
+echo %R1%  ╔══════════════════════════════════════════════════════════════╗%RST%
+echo %R2%  ║                   SELECT WALLPAPER EDITION                   ║%RST%
+echo %R3%  ╚══════════════════════════════════════════════════════════════╝%RST%
+echo.
+echo %R1%    [1]%WHT% Crimson_Eye   %GRY%(Crimson ASCII Eye with twinkling stars)%RST%
+echo %R3%    [2]%WHT% Sharingan_Eye %GRY%(Sharingan ASCII Eye edition)%RST%
+echo %GRY%    [3] Back to Main Menu%RST%
+echo.
+echo %R1%  ──────────────────────────────────────────────────────────────%RST%
+set "eye="
+set /p eye="%R3%  Choose edition (1-3): %WHT%"
 
-![EyEIWisai Live Wallpaper Demo](assets/screen%20rec.gif)
+if "%eye%"=="1" (
+    set "TARGET_EXE=Crimson_Eye.exe"
+    goto do_install
+)
+if "%eye%"=="2" (
+    set "TARGET_EXE=Sharingan_Eye.exe"
+    goto do_install
+)
+if "%eye%"=="3" goto menu
+goto install_menu
 
----
+:do_install
+echo.
+echo %YLW%  [*] Stopping any running wallpaper...%RST%
+taskkill /f /im Crimson_Eye.exe >nul 2>&1
+taskkill /f /im Sharingan_Eye.exe >nul 2>&1
 
-## ✨ Features
+echo %R3%  [*] Downloading %TARGET_EXE% to shell:startup...%RST%
+echo.
+curl -L --progress-bar -o "%STARTUP_DIR%\%TARGET_EXE%" "%BASE_URL%/%TARGET_EXE%"
 
-- **Real-Time Cursor Tracking:** Smoothly follows your mouse pointer across the screen.
-- **Natural Blinking:** Blinks automatically every 5 seconds with procedural eyelids and eyelashes.
-- **Procedural ASCII Art:** Renders at 30 FPS using Windows GDI (`Consolas`) with a crimson/rose iris, sclera shading, catchlight, and twinkling stars in the pupil.
-- **Native Desktop Integration:** Attaches behind your desktop icons (`WorkerW` on Windows 10/11 and `Progman` on Windows 11 24H2) so your icons remain clickable.
-- **Lightweight:** Consumes only **~10.5 MB of RAM** and **~12% CPU** with zero disk or network usage.
+if %errorlevel% neq 0 (
+    echo.
+    echo %R1%  [ERROR] Download failed. Check your internet or antivirus.%RST%
+    echo.
+    pause
+    goto menu
+)
 
-![Task Manager Resource Usage](assets/the%20total%20usage%20of%20exe.png)
+echo.
+echo %GRN%  [SUCCESS] %TARGET_EXE% installed to shell:startup!%RST%
+echo %WHT%  Please RESTART your PC, or use Option [4] to start it now.%RST%
+echo.
+pause
+goto menu
 
----
+:uninstall
+echo.
+echo %YLW%  [*] Stopping running wallpapers...%RST%
+taskkill /f /im Crimson_Eye.exe >nul 2>&1
+taskkill /f /im Sharingan_Eye.exe >nul 2>&1
 
-## 📥 Download & Quick Setup
+set "REMOVED=0"
+if exist "%STARTUP_DIR%\Crimson_Eye.exe" (
+    del /f /q "%STARTUP_DIR%\Crimson_Eye.exe"
+    echo %GRN%  [SUCCESS] Removed Crimson_Eye.exe from shell:startup.%RST%
+    set "REMOVED=1"
+)
+if exist "%STARTUP_DIR%\Sharingan_Eye.exe" (
+    del /f /q "%STARTUP_DIR%\Sharingan_Eye.exe"
+    echo %GRN%  [SUCCESS] Removed Sharingan_Eye.exe from shell:startup.%RST%
+    set "REMOVED=1"
+)
+if "%REMOVED%"=="0" (
+    echo %GRY%  [INFO] No installed wallpaper found in shell:startup.%RST%
+)
+echo.
+pause
+goto menu
 
-Click below to download **`EyEIWisai Manager.bat`**, which automatically installs, manages, starts, stops, or uninstalls **EyEIWisai** for you:
+:endtask
+echo.
+set "STOPPED=0"
+taskkill /f /im Crimson_Eye.exe >nul 2>&1 && set "STOPPED=1"
+taskkill /f /im Sharingan_Eye.exe >nul 2>&1 && set "STOPPED=1"
+if "%STOPPED%"=="1" (
+    echo %GRN%  [SUCCESS] Wallpaper process stopped.%RST%
+) else (
+    echo %GRY%  [INFO] No wallpaper is currently running.%RST%
+)
+echo.
+pause
+goto menu
 
-👉 **[Download EyEIWisai Manager.bat](https://github.com/isaiFGHJNBVF/EyEIWisai/raw/main/EyEIWisai%20Manager.bat)**  
-*(If it opens as text, press **`Ctrl + S`** to save it as `EyEIWisai Manager.bat`.)*
-
-### How to Use `EyEIWisai Manager.bat`
-
-![EyEIWisai Manager Preview](assets/bat%20file.png)
-
-1. Download **`EyEIWisai Manager.bat`** and double-click it to open the **EyEIWisai Manager**.
-2. Choose any of the **4 options**:
-   - **`[1]` Install & Setup:** Automatically downloads `EyEIWisai.exe` and places it into `shell:startup` so it runs every time Windows starts.
-   - **`[2]` Uninstall:** Stops `EyEIWisai.exe` and deletes it from `shell:startup`.
-   - **`[3]` End Task:** Stops `EyEIWisai.exe` immediately without uninstalling it.
-   - **`[4]` Start Now:** Launches `EyEIWisai.exe` right away without needing to restart your PC (also great for restarting it after using Option 3).
-
----
-
-## 🌟 Source Code & Community Milestone
-
-Currently, **EyEIWisai** is distributed as a pre-built Windows executable. **Once this repository reaches strong community support through Stars (⭐) and Downloads (⬇️), the complete Python source code will be officially published and open-sourced in this repository.**
-
-If you enjoy using it, consider leaving a **⭐ Star** on the repository to help unlock the source code release!
-
----
-
-## ⚠️ Antivirus & Windows SmartScreen Notice
-
-Because `EyEIWisai.exe` is an unsigned standalone executable packaged from Python and utilizes native **Windows Win32 APIs** (`user32.dll` and `gdi32.dll`) to render behind desktop icons and track cursor coordinates, **Windows Defender, Windows SmartScreen, or third-party antivirus software may flag it (or `EyEIWisai Manager.bat`) as a false positive**.
-
-- **If Windows SmartScreen appears** (*"Windows protected your PC"*): Click **More info** → **Run anyway**.
-- **If your antivirus blocks the file:** You can safely restore it from quarantine or add an exclusion for `EyEIWisai.exe`.
+:startnow
+echo.
+set "STARTED=0"
+if exist "%STARTUP_DIR%\Crimson_Eye.exe" (
+    start "" "%STARTUP_DIR%\Crimson_Eye.exe"
+    echo %GRN%  [SUCCESS] Crimson_Eye.exe is now running!%RST%
+    set "STARTED=1"
+)
+if exist "%STARTUP_DIR%\Sharingan_Eye.exe" (
+    start "" "%STARTUP_DIR%\Sharingan_Eye.exe"
+    echo %GRN%  [SUCCESS] Sharingan_Eye.exe is now running!%RST%
+    set "STARTED=1"
+)
+if "%STARTED%"=="0" (
+    echo %R1%  [ERROR] No wallpaper installed yet. Run Option [1] first.%RST%
+)
+echo.
+pause
+goto menu
