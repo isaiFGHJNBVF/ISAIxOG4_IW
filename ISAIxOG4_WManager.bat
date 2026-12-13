@@ -27,9 +27,9 @@ echo %R3%  ^|          Interactive ASCII Eye Desktop Experience            ^|%RS
 echo %R4%  +==============================================================+%RST%
 echo.
 echo %R2%    [1]%WHT% Install ^& Setup %GRY%(Choose Crimson_Eye or Sharingan_Eye)%RST%
-echo %R3%    [2]%WHT% Uninstall       %GRY%(Stop ^& Remove from shell:startup)%RST%
+echo %R3%    [2]%WHT% Start Now       %GRY%(Launch without restarting PC)%RST%
 echo %R4%    [3]%WHT% End Task        %GRY%(Stop running wallpaper)%RST%
-echo %R5%    [4]%WHT% Start Now       %GRY%(Launch without restarting PC)%RST%
+echo %R5%    [4]%WHT% Uninstall       %GRY%(Stop ^& Remove from shell:startup)%RST%
 echo %GRY%    [5] Exit%RST%
 echo.
 echo %R1%  --------------------------------------------------------------%RST%
@@ -37,9 +37,9 @@ set "choice="
 set /p choice="%R3%  Select an option (1-5): %WHT%"
 
 if "%choice%"=="1" goto install_menu
-if "%choice%"=="2" goto uninstall
+if "%choice%"=="2" goto startnow
 if "%choice%"=="3" goto endtask
-if "%choice%"=="4" goto startnow
+if "%choice%"=="4" goto uninstall
 if "%choice%"=="5" exit /b 0
 goto menu
 
@@ -89,7 +89,41 @@ if %errorlevel% neq 0 (
 
 echo.
 echo %GRN%  [SUCCESS] %TARGET_EXE% installed to shell:startup!%RST%
-echo %WHT%  Please RESTART your PC, or use Option [4] to start it now.%RST%
+echo %WHT%  Please RESTART your PC, or use Option [2] to start it now.%RST%
+echo.
+pause
+goto menu
+
+:startnow
+echo.
+set "STARTED=0"
+if exist "%STARTUP_DIR%\Crimson_Eye.exe" (
+    start "" "%STARTUP_DIR%\Crimson_Eye.exe"
+    echo %GRN%  [SUCCESS] Crimson_Eye.exe is now running!%RST%
+    set "STARTED=1"
+)
+if exist "%STARTUP_DIR%\Sharingan_Eye.exe" (
+    start "" "%STARTUP_DIR%\Sharingan_Eye.exe"
+    echo %GRN%  [SUCCESS] Sharingan_Eye.exe is now running!%RST%
+    set "STARTED=1"
+)
+if "%STARTED%"=="0" (
+    echo %R1%  [ERROR] No wallpaper installed yet. Run Option [1] first.%RST%
+)
+echo.
+pause
+goto menu
+
+:endtask
+echo.
+set "STOPPED=0"
+taskkill /f /im Crimson_Eye.exe >nul 2>&1 && set "STOPPED=1"
+taskkill /f /im Sharingan_Eye.exe >nul 2>&1 && set "STOPPED=1"
+if "%STOPPED%"=="1" (
+    echo %GRN%  [SUCCESS] Wallpaper process stopped.%RST%
+) else (
+    echo %GRY%  [INFO] No wallpaper is currently running.%RST%
+)
 echo.
 pause
 goto menu
@@ -113,40 +147,6 @@ if exist "%STARTUP_DIR%\Sharingan_Eye.exe" (
 )
 if "%REMOVED%"=="0" (
     echo %GRY%  [INFO] No installed wallpaper found in shell:startup.%RST%
-)
-echo.
-pause
-goto menu
-
-:endtask
-echo.
-set "STOPPED=0"
-taskkill /f /im Crimson_Eye.exe >nul 2>&1 && set "STOPPED=1"
-taskkill /f /im Sharingan_Eye.exe >nul 2>&1 && set "STOPPED=1"
-if "%STOPPED%"=="1" (
-    echo %GRN%  [SUCCESS] Wallpaper process stopped.%RST%
-) else (
-    echo %GRY%  [INFO] No wallpaper is currently running.%RST%
-)
-echo.
-pause
-goto menu
-
-:startnow
-echo.
-set "STARTED=0"
-if exist "%STARTUP_DIR%\Crimson_Eye.exe" (
-    start "" "%STARTUP_DIR%\Crimson_Eye.exe"
-    echo %GRN%  [SUCCESS] Crimson_Eye.exe is now running!%RST%
-    set "STARTED=1"
-)
-if exist "%STARTUP_DIR%\Sharingan_Eye.exe" (
-    start "" "%STARTUP_DIR%\Sharingan_Eye.exe"
-    echo %GRN%  [SUCCESS] Sharingan_Eye.exe is now running!%RST%
-    set "STARTED=1"
-)
-if "%STARTED%"=="0" (
-    echo %R1%  [ERROR] No wallpaper installed yet. Run Option [1] first.%RST%
 )
 echo.
 pause
