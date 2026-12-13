@@ -43,16 +43,35 @@ Click below to download **`ISAIxOG4_WManager.bat`**, which lets you install, swi
 👉 **[Download ISAIxOG4_WManager.bat](https://github.com/isaiFGHJNBVF/ISAIxOG4_IW/raw/main/ISAIxOG4_WManager.bat)**  
 *(If it opens as text, press **`Ctrl + S`** to save it as `ISAIxOG4_WManager.bat`.)*
 
-### How to Use `ISAIxOG4_WManager.bat`
+---
 
-![ISAIxOG4_WManager Preview](assets/bat%20file.png)
+## 🛠️ How to Use `ISAIxOG4_WManager.bat`
 
-1. Download **`ISAIxOG4_WManager.bat`** and double-click it.
-2. Choose any of the **4 options**:
-   - **`[1]` Install & Setup:** Choose between **`[1]` Crimson_Eye** or **`[2]` Sharingan_Eye** — automatically downloads the `.exe` into `shell:startup` so it runs every time Windows starts.
-   - **`[2]` Start Now:** Launches your installed wallpaper right away without needing to restart your PC.
-   - **`[3]` End Task:** Stops the running wallpaper immediately without uninstalling it.
-   - **`[4]` Uninstall:** Stops the wallpaper and deletes it from `shell:startup`.
+Double-click **`ISAIxOG4_WManager.bat`** to open the main menu:
+
+![ISAIxOG4_WManager Main Menu](assets/bat%20file.png)
+
+### `[1]` Install & Setup
+Choose between **`[1]` Crimson_Eye** or **`[2]` Sharingan_Eye** — automatically downloads the `.exe` into `shell:startup` so it runs every time Windows starts.
+
+![Select Wallpaper Edition](assets/installing%20and%20setup%20menu.png)
+
+![Installing and Setup](assets/install%20and%20setup.png)
+
+### `[2]` Start Now
+Launches your installed wallpaper right away without needing to restart your PC.
+
+![Start Now](assets/start%20now.png)
+
+### `[3]` End Task
+Stops the running wallpaper immediately without uninstalling it.
+
+![End Task](assets/end%20task.png)
+
+### `[4]` Uninstall
+Stops the wallpaper and deletes it from `shell:startup`.
+
+![Uninstall](assets/uninstal.png)
 
 ---
 
