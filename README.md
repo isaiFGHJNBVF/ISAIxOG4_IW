@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/icon.png" alt="ISAIxOG4_IW Icon" width="220" />
-</p>
-
 <h1 align="center">ISAIxOG4_IW</h1>
 
 <p align="center">
