@@ -15,22 +15,22 @@
 
 ---
 
-## 🎥 Preview
+## 🎥 Previews
 
-![ISAIxOG4_IW Live Wallpaper Demo](assets/screen%20rec.gif)
+### 1. `Crimson_Eye.exe`
+![Crimson_Eye Live Wallpaper Demo](assets/screen%20rec1.gif)
+
+### 2. `Sharingan_Eye.exe`
+![Sharingan_Eye Live Wallpaper Demo](assets/screen%20rec2.gif)
 
 ---
 
-## ✨ Available Editions
+## ✨ Features
 
-- **`Crimson_Eye.exe`** — Crimson/rose ASCII iris with procedural fibers, catchlight, and twinkling stars in the pupil.
-- **`Sharingan_Eye.exe`** — Sharingan ASCII eye edition.
-
-### Key Features
 - **Real-Time Cursor Tracking:** Smoothly follows your mouse pointer across the screen.
 - **Natural Blinking:** Blinks automatically every 5 seconds with procedural eyelids and eyelashes.
 - **Native Desktop Integration:** Attaches behind your desktop icons (`WorkerW` on Windows 10/11 and `Progman` on Windows 11 24H2) so your icons remain clickable.
-- **Lightweight:** Consumes only **~10.5 MB of RAM** and **~12% CPU** with zero disk or network usage.
+- **Lightweight:** Consumes only **~10.6 MB of RAM** and **~12.5% CPU** with zero disk or network usage.
 
 ![Task Manager Resource Usage](assets/the%20total%20usage%20of%20exe.png)
 
@@ -50,9 +50,9 @@ Click below to download **`ISAIxOG4_WManager.bat`**, which lets you install, swi
 1. Download **`ISAIxOG4_WManager.bat`** and double-click it.
 2. Choose any of the **4 options**:
    - **`[1]` Install & Setup:** Choose between **`[1]` Crimson_Eye** or **`[2]` Sharingan_Eye** — automatically downloads the `.exe` into `shell:startup` so it runs every time Windows starts.
-   - **`[2]` Uninstall:** Stops the wallpaper and deletes it from `shell:startup`.
+   - **`[2]` Start Now:** Launches your installed wallpaper right away without needing to restart your PC.
    - **`[3]` End Task:** Stops the running wallpaper immediately without uninstalling it.
-   - **`[4]` Start Now:** Launches your installed wallpaper right away without needing to restart your PC.
+   - **`[4]` Uninstall:** Stops the wallpaper and deletes it from `shell:startup`.
 
 ---
 
